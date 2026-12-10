@@ -4,7 +4,6 @@ namespace App\Enums;
 
 enum OrderStatus: string
 {
-    case New = 'new';
-    case Paid = 'paid';
-    case Shipped = 'shipped';
+    case Working = 'В работе';
+    case Delivering = 'Доставляется';
 }

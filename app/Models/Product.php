@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['title', 'price', 'quantity'])]
+#[Fillable(['title', 'price', 'quantity', 'type'])]
 class Product extends Model
 {
     use HasFactory;
