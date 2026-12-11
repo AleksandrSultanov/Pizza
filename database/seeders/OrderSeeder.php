@@ -17,6 +17,7 @@ class OrderSeeder extends Seeder
         Order::factory(10)->create()->each(function (Order $order) use ($products) {
             foreach ($products->random(fake()->numberBetween(1, 3)) as $product) {
                 $order->items()->create([
+                    'title' => $product->title,
                     'product_id' => $product->id,
                     'quantity' => fake()->numberBetween(1, 3),
                     'unit_price' => $product->price,

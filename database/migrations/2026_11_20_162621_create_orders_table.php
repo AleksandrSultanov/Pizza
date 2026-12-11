@@ -18,6 +18,9 @@ return new class extends Migration
             $table->decimal('total_price');
             $table->timestamp('order_date');
             $table->timestamp('delivery_time')->nullable();
+            $table->string('phone');
+            $table->string('email');
+            $table->string('address');
             $table->timestamps();
         });
     }

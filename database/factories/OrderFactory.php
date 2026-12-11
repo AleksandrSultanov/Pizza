@@ -13,8 +13,13 @@ class OrderFactory extends Factory
 
     public function definition(): array
     {
+        $user = User::factory()->create();
+
         return [
-            'user_id' => User::factory(),
+            'user_id' => $user->id,
+            'phone' => $user->phone,
+            'email' => $user->email,
+            'address' => $user->address,
             'status' => fake()->randomElement(OrderStatus::cases()),
             'total_price' => fake()->randomFloat(2, 200, 5000),
             'order_date' => fake()->dateTimeBetween('-1 month'),

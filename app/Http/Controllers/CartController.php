@@ -12,9 +12,9 @@ use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
-    private const int PIZZA_LIMIT = 10;
+    public const int PIZZA_LIMIT = 10;
 
-    private const int DRINK_LIMIT = 20;
+    public const int DRINK_LIMIT = 20;
 
     public function store(Request $request)
     {
