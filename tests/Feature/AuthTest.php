@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class AuthTest extends TestCase
 {
@@ -92,7 +93,7 @@ class AuthTest extends TestCase
     public function test_logout_invalidates_token(): void
     {
         $user = User::factory()->create();
-        $token = auth('api')->login($user);
+        $token = JWTAuth::fromUser($user);
 
         $response = $this->withToken($token)->postJson('/api/logout');
 
