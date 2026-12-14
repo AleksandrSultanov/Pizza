@@ -27,9 +27,9 @@ class OrderController extends Controller
             $cartItems = $user->cartItems()->with('product')->get();
 
             if ($cartItems->isEmpty()) {
-                return response()->json([
-                    'message' => 'Корзина пуста',
-                ], 422);
+                throw ValidationException::withMessages([
+                    'cart' => 'Корзина пуста',
+                ]);
             }
             $products = Product::query()
                 ->whereIn('id', $cartItems->pluck('product_id'))

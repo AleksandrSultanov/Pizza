@@ -2,9 +2,13 @@
 
 namespace Tests;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
-    //
+    protected function asApi(User $user): static
+    {
+        return $this->actingAs($user, 'api');
+    }
 }
