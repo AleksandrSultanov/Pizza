@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ProductType;
+use App\Http\Requests\ProductRequest;
 use App\Models\Product;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
@@ -19,28 +17,14 @@ class ProductController extends Controller
         return $product;
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'price' => ['required', 'numeric', 'min:0'],
-            'quantity' => ['required', 'integer', 'min:0'],
-            'type' => ['required', Rule::enum(ProductType::class)],
-        ]);
-
-        return response()->json(Product::create($data), 201);
+        return response()->json(Product::create($request->validated()), 201);
     }
 
-    public function update(Request $request, Product $product)
+    public function update(ProductRequest $request, Product $product)
     {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'price' => ['required', 'numeric', 'min:0'],
-            'quantity' => ['required', 'integer', 'min:0'],
-            'type' => ['required', Rule::enum(ProductType::class)],
-        ]);
-
-        $product->update($data);
+        $product->update($request->validated());
 
         return $product;
     }

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -13,13 +13,9 @@ class AuthController extends Controller
         return auth('api')->user();
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ]);
-        $token = auth('api')->attempt($credentials);
+        $token = auth('api')->attempt($request->validated());
         if ($token === false) {
             return response()->json([
                 'message' => 'Неверная почта или пароль',
@@ -38,15 +34,9 @@ class AuthController extends Controller
         ]);
     }
 
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', Password::default(), 'confirmed'],
-            'phone' => ['required', 'string', 'max:255', 'unique:users,phone'],
-            'address' => ['required', 'string', 'max:255'],
-        ]);
+        $data = $request->validated();
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
