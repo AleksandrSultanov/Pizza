@@ -16,7 +16,9 @@ class OrderService
     public function place(User $user, array $data): Order
     {
         return DB::transaction(function () use ($user, $data) {
-            $cartItems = $user->cartItems()->get();
+            User::query()->whereKey($user->id)->lockForUpdate()->first();
+
+            $cartItems = $user->cartItems()->lockForUpdate()->get();
 
             if ($cartItems->isEmpty()) {
                 throw ValidationException::withMessages([
@@ -26,6 +28,7 @@ class OrderService
 
             $products = Product::query()
                 ->whereIn('id', $cartItems->pluck('product_id'))
+                ->orderBy('id')
                 ->lockForUpdate()
                 ->get()
                 ->keyBy('id');
